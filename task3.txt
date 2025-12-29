@@ -1,0 +1,35 @@
+stocks = {
+    "AAPL": 180,
+    "GOOGL": 2700,
+    "TSLA": 250,
+    "META": 320,
+    "AMZN": 140
+}
+
+portfolio = {}
+total_value = 0
+
+print("📈 Simple Stock Portfolio Tracker")
+n = int(input("How many different stocks did you buy? "))
+
+for _ in range(n):
+    stock = input("Enter stock symbol (e.g. AAPL, TSLA): ").upper()
+    qty = int(input(f"Enter quantity of {stock}: "))
+    if stock in stocks:
+        value = stocks[stock] * qty
+        total_value += value
+        portfolio[stock] = value
+    else:
+        print("❌ Stock not found in price list!")
+
+print("\n💰 Investment Summary:")
+for s, val in portfolio.items():
+    print(f"{s}: ${val}")
+
+print(f"\nTotal Investment Value: ${total_value}")
+
+# Save result in a text file
+with open("portfolio_result.txt", "w") as file:
+    file.write(f"Portfolio: {portfolio}\nTotal Value: ${total_value}")
+
+print("\n📄 Result saved to portfolio_result.txt")
